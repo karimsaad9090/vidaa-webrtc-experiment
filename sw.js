@@ -1,5 +1,5 @@
 importScripts('./webtorrent-sw.min.js');
-const CACHE='vidaa-webrtc-experiment-v2';
+const CACHE='vidaa-webrtc-experiment-v3';
 const ASSETS=['./','./index.html','./app.js','./rolling-store.js','./typed-array-compat.js','./webtorrent.min.js'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS))));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('vidaa-webrtc-experiment-')&&k!==CACHE).map(k=>caches.delete(k))))));
