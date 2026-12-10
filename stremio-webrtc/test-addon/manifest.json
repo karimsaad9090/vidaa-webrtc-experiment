@@ -1,0 +1,1 @@
+{"id": "org.local.vidaa.webrtc.sintel", "version": "1.0.0", "name": "VIDAA WebRTC Sintel Test", "description": "One CC BY Sintel WebRTC test stream. Not conventional TCP/UDP BitTorrent.", "resources": ["catalog", "meta", "stream"], "types": ["movie"], "catalogs": [{"type": "movie", "id": "vidaa-webrtc-test", "name": "VIDAA WebRTC Test"}], "idPrefixes": ["vidaa-webrtc-sintel"]}
