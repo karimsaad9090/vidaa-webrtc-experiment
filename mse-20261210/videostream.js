@@ -320,7 +320,7 @@ class MP4Remuxer extends EventEmitter {
           // Allow up to a 10MB offset between audio and video,
           // which should be fine for any reasonable interleaving
           // interval and bitrate
-          highWaterMark: 10000000
+          highWaterMark: 1048576
         })
         fileStream.pipe(track.inStream)
       })
@@ -9542,7 +9542,8 @@ VideoStream.prototype = {
   }
 }
 
+VideoStream.PassThrough = require("readable-stream").PassThrough
 module.exports = VideoStream
 
-},{"./mp4-remuxer":1,"mediasource":13,"pump":23}]},{},[46])(46)
+},{"./mp4-remuxer":1,"mediasource":13,"pump":23,"readable-stream":39}]},{},[46])(46)
 });
