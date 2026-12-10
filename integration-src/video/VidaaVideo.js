@@ -12,7 +12,7 @@ module.exports = {
       var t2 = (e2 = e2 || {}).containerElement;
       if (!(t2 instanceof HTMLElement)) throw new Error("Container element required to be instance of HTMLElement");
       var r2 = document.createElement("video");
-      r2.style.width = "100%", r2.style.height = "100%", r2.style.backgroundColor = "black", r2.controls = false, r2.playsInline = true, r2.onerror = function() {
+      r2.style.width = "100%", r2.style.height = "100%", r2.style.backgroundColor = "black", r2.controls = false, r2.__vidaaReportError = function(error) { g(Object.assign({}, s.UNSUPPORTED_STREAM, { critical: true, error: error })); }, r2.playsInline = true, r2.onerror = function() {
         !(function() {
           if (u) return;
           var e3;

@@ -1514,7 +1514,7 @@
       var t2 = (e2 = e2 || {}).containerElement;
       if (!(t2 instanceof HTMLElement)) throw new Error("Container element required to be instance of HTMLElement");
       var r2 = document.createElement("video");
-      r2.style.width = "100%", r2.style.height = "100%", r2.style.backgroundColor = "black", r2.controls = false, r2.playsInline = true, r2.onerror = function() {
+      r2.style.width = "100%", r2.style.height = "100%", r2.style.backgroundColor = "black", r2.controls = false, r2.__vidaaReportError = function(error) { g(Object.assign({}, s.UNSUPPORTED_STREAM, { critical: true, error: error })); }, r2.playsInline = true, r2.onerror = function() {
         !(function() {
           if (u) return;
           var e3;
@@ -13473,6 +13473,7 @@
     }
     e.exports = function(e2, t2, r2, n2) {
       if (window.__STREMIO_WEBRTC_MSE__ && window.__STREMIO_WEBRTC_MSE__.isTorrent(t2)) return window.__STREMIO_WEBRTC_MSE__.prepare(t2);
+      if (window.__STREMIO_WEBRTC_MSE__ && window.__STREMIO_WEBRTC_MSE__.isRemuxURL && window.__STREMIO_WEBRTC_MSE__.isRemuxURL(t2)) return window.__STREMIO_WEBRTC_MSE__.prepare(t2);
       return new Promise((function(o, l) {
         if ("string" != typeof t2.url) "string" != typeof t2.infoHash ? l(new Error("Stream cannot be converted")) : a(e2, t2.infoHash, t2.fileIdx, t2.announce, r2).then((function(e3) {
           o({ url: e3.url, infoHash: e3.infoHash, fileIdx: e3.fileIdx });
