@@ -31,3 +31,6 @@ Initial attempts failed due to ServiceWorker registration, a single-destination 
 ## Source and licenses
 
 Sintel: Blender Foundation, CC BY 3.0, https://durian.blender.org/about/ . WebTorrent 3.0.21 and videostream 3.2.2 retain their MIT licenses in their respective folders. videostream is patched to pass buffering options, prune old MSE data and expose a readable-stream bridge. WebTorrent's pinned iterator has a bounded selection-window patch. Project experiment code: MIT, copyright 2026.
+
+### Stremio multi-container experiment
+The `stremio-webrtc/` branch now has an experimental local remux path for compatible MKV/WebM/MOV/TS files, retaining Stremio external subtitles. MP4/M4V use the established path. Codec support is checked on the actual browser; there is no transcoding or general TCP/UDP torrent transport. See `integration-src/README.md` for exact limits and test-source distinctions.
