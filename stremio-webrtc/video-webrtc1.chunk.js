@@ -1652,7 +1652,7 @@
             break;
           case "unload":
             if (c && window.__STREMIO_WEBRTC_MSE__ && window.__STREMIO_WEBRTC_MSE__.isToken(c.url)) window.__STREMIO_WEBRTC_MSE__.release(c.url);
-            r2.textTracks.onaddtrack = null, r2.audioTracks.onaddtrack = null, c = null, Array.from(r2.textTracks).forEach((function(e4) {
+            r2.textTracks.onaddtrack = null, r2.audioTracks && (r2.audioTracks.onaddtrack = null), c = null, Array.from(r2.textTracks).forEach((function(e4) {
               e4.oncuechange = null;
             })), r2.removeAttribute("src"), r2.load(), r2.currentTime = 0, m("stream"), m("loaded"), m("paused"), m("time"), m("duration"), m("buffering"), m("subtitlesTracks"), m("selectedSubtitlesTrackId"), m("audioTracks"), m("selectedAudioTrackId");
             break;
